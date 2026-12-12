@@ -1,0 +1,26 @@
+"""Settings for the drivrhud.com page generator. Change values here, not in build.py."""
+
+SITE = "https://drivrhud.com"
+APP_ID = "6836345181"
+
+# App Store provider token ("pt") for campaign links.
+# TODO: fill in. Find it in App Store Connect > Apps > Drivr > Analytics > Acquisition >
+# "Generate Campaign Link": the generated link contains pt=XXXXXXXX. Leave empty until then;
+# links still work, Apple just will not attribute them to a campaign.
+PROVIDER_TOKEN = ""
+
+# Speed camera and average speed check warnings ship in Drivr 1.2.
+# While False, pages about them carry a "coming in 1.2" notice. Set to True once 1.2 is live.
+CAMERAS_LIVE = False
+
+# Languages the app itself is translated into. Pages in other languages say so.
+APP_LANGS = {"en", "nl", "de", "fr"}
+
+# Site languages, in menu order.
+LANGS = ["en", "nl", "de", "fr", "es", "it"]
+
+# Speed limit data (gitgitkemp/drivr-limits). The first manifest lists the other sites.
+MANIFEST_URL = "https://gitgitkemp.github.io/drivr-limits/manifest.json"
+
+# Date the hand-written texts were last revised (used as lastmod for pages without data).
+CONTENT_DATE = "2026-12-12"

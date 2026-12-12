@@ -1,0 +1,378 @@
+"""Country facts and the hand-written local texts for speed limit pages.
+
+Each country lists the languages it gets a page in. Text in `local` and `faq` is written per
+language; the shared parts (data box, offline explanation) come from LIMIT_TEXT below.
+camera: "legal" (warnings allowed, page exists), "banned" (no warnings), "danger" (France: danger
+zones only) or None (no statement).
+"""
+
+COUNTRIES = {}
+
+COUNTRIES["nl"] = dict(
+    regions=["nl"], langs=["nl", "en"], hreflang={"nl": "nl-NL"}, unit="km/h", camera="legal",
+    names={"nl": ("Nederland", "in Nederland"), "en": ("the Netherlands", "in the Netherlands")},
+    slugs={"nl": "snelheidslimiet-app-nederland", "en": "speed-limit-app-netherlands"},
+    limits=[("urban", "50"), ("rural", "80"), ("expressway", "100"), ("motorway", {"nl": "100 (6 tot 19 uur), daarbuiten 120 of 130", "en": "100 (6:00 to 19:00), otherwise 120 or 130"})],
+    local={
+        "nl": ["Op de meeste snelwegen geldt overdag van 6 tot 19 uur 100 km/u. 's Avonds en 's nachts mag je 120 of 130 waar de borden dat aangeven.",
+               "Steeds meer steden maken 30 km/u de norm in de bebouwde kom. Amsterdam deed dat in december 2023 op het grootste deel van de straten.",
+               "Op veel rustige wegen buiten de bebouwde kom geldt 60 km/u in plaats van 80.",
+               "Matrixborden boven de snelweg zitten niet in de kaartgegevens. Een rood omcirkeld getal op een matrixbord gaat dus altijd voor."],
+        "en": ["On most motorways 100 km/h applies from 6:00 to 19:00. In the evening and at night you may drive 120 or 130 where signs say so.",
+               "More and more cities make 30 km/h the norm in built-up areas. Amsterdam did so on most of its streets in December 2023.",
+               "Many quiet rural roads have a 60 km/h limit instead of 80.",
+               "Overhead matrix signs on motorways are not part of the map data. A red-ringed number on a matrix sign always takes priority."],
+    },
+    faq={
+        "nl": [("Waarom toont Drivr 100 op een weg waar 's avonds 130 mag?", "Op de meeste snelwegen hangt de limiet af van de tijd: overdag 100, 's avonds 120 of 130. Kent de kaart maar één waarde, dan toont Drivr die. De borden gaan altijd voor.")],
+        "en": [("Why does Drivr show 100 where 130 is allowed at night?", "On most Dutch motorways the limit depends on the time of day: 100 by day, 120 or 130 in the evening. If the map only knows one value, Drivr shows that one. Road signs always take priority.")],
+    },
+)
+
+COUNTRIES["be"] = dict(
+    regions=["be"], langs=["nl", "fr", "en"], hreflang={"nl": "nl-BE", "fr": "fr-BE"}, unit="km/h", camera="legal",
+    names={"nl": ("België", "in België"), "fr": ("la Belgique", "en Belgique"), "en": ("Belgium", "in Belgium")},
+    slugs={"nl": "snelheidslimiet-app-belgie", "fr": "appli-limitation-vitesse-belgique", "en": "speed-limit-app-belgium"},
+    limits=[("urban", {"nl": "50 (Brussel 30)", "fr": "50 (Bruxelles 30)", "en": "50 (Brussels 30)"}),
+            ("rural", {"nl": "70 in Vlaanderen, 90 in Wallonië", "fr": "70 en Flandre, 90 en Wallonie", "en": "70 in Flanders, 90 in Wallonia"}),
+            ("expressway", "120"), ("motorway", "120")],
+    local={
+        "nl": ["Sinds 1 januari 2021 is 30 km/u de standaard in heel het Brussels Hoofdstedelijk Gewest, met 50 of 70 alleen op aangeduide hoofdwegen.",
+               "Buiten de bebouwde kom geldt in Vlaanderen 70 km/u, in Wallonië 90 km/u. Over de gewestgrens verandert de limiet dus soms zonder dat de weg verandert.",
+               "Vlaanderen heeft veel trajectcontroles, ook op gewestwegen en in steden, niet alleen op snelwegen."],
+        "fr": ["Depuis le 1er janvier 2021, 30 km/h est la règle dans toute la Région de Bruxelles-Capitale, avec 50 ou 70 seulement sur les grands axes signalés.",
+               "Hors agglomération, la limite est de 70 km/h en Flandre et de 90 km/h en Wallonie. À la frontière régionale, la limite change parfois alors que la route reste la même.",
+               "La Flandre compte de nombreux contrôles-trajets, aussi sur les routes régionales et en ville, pas seulement sur autoroute."],
+        "en": ["Since 1 January 2021, 30 km/h is the default across the Brussels-Capital Region, with 50 or 70 only on signposted main roads.",
+               "Outside built-up areas the limit is 70 km/h in Flanders and 90 km/h in Wallonia, so it can change at the regional border while the road stays the same.",
+               "Flanders has many average speed checks, also on regional roads and in towns, not only on motorways."],
+    },
+    faq={
+        "nl": [("Waarom verandert de limiet aan de taalgrens?", "Vlaanderen en Wallonië kiezen zelf hun standaard buiten de bebouwde kom: 70 in Vlaanderen, 90 in Wallonië. Drivr volgt de limiet die voor dat stuk weg in de kaart staat.")],
+        "fr": [("Pourquoi la limite change-t-elle à la frontière linguistique ?", "La Flandre et la Wallonie fixent elles-mêmes la limite hors agglomération : 70 en Flandre, 90 en Wallonie. Drivr suit la limite enregistrée pour ce tronçon sur la carte.")],
+        "en": [("Why does the limit change at the regional border?", "Flanders and Wallonia set their own default outside built-up areas: 70 in Flanders, 90 in Wallonia. Drivr follows the limit mapped for that stretch of road.")],
+    },
+)
+
+COUNTRIES["de"] = dict(
+    regions=["de"], langs=["de", "en"], hreflang={"de": "de-DE"}, unit="km/h", camera="banned",
+    names={"de": ("Deutschland", "in Deutschland"), "en": ("Germany", "in Germany")},
+    slugs={"de": "tempolimit-app-deutschland", "en": "speed-limit-app-germany"},
+    limits=[("urban", "50"), ("rural", "100"), ("expressway", {"de": "100, mit Mittelleitplanke oft unbegrenzt", "en": "100, often unlimited with a central barrier"}),
+            ("motorway", {"de": "kein generelles Limit, Richtgeschwindigkeit 130", "en": "no general limit, 130 recommended"})],
+    local={
+        "de": ["Auf Autobahnen gibt es kein generelles Tempolimit, aber eine Richtgeschwindigkeit von 130 km/h. Auf einem großen Teil des Netzes gelten trotzdem feste oder wechselnde Limits.",
+               "Wechselverkehrszeichen über der Autobahn stehen nicht in den Kartendaten. Zeigt die Anzeigebrücke ein Limit, gilt immer das.",
+               "Für Lkw, Gespanne und Fahranfänger gelten andere Grenzen. Drivr zeigt das Limit für Pkw."],
+        "en": ["Motorways have no general speed limit, but a recommended speed of 130 km/h. A large part of the network still has fixed or variable limits.",
+               "Electronic variable signs over the motorway are not in the map data. When a gantry shows a limit, that limit applies.",
+               "Trucks and cars with trailers have lower limits. Drivr shows the limit for cars."],
+    },
+    faq={
+        "de": [("Was zeigt Drivr auf Autobahnen ohne Tempolimit?", "Dort gibt es kein Limit, also zeigt Drivr auch keine Zahl an. Sobald ein Abschnitt mit festem Limit beginnt, erscheint es wieder.")],
+        "en": [("What does Drivr show on unrestricted Autobahn stretches?", "There is no limit there, so Drivr shows no number. As soon as a stretch with a fixed limit starts, the limit appears again.")],
+    },
+    camera_law={"de": "Nach § 23 Abs. 1c StVO dürfen Fahrer keine Geräte oder Apps nutzen, die vor Blitzern warnen.",
+                "en": "German law (section 23 (1c) of the StVO) forbids drivers to use devices or apps that warn of speed cameras."},
+)
+
+COUNTRIES["at"] = dict(
+    regions=["at"], langs=["de", "en"], hreflang={"de": "de-AT"}, unit="km/h", camera="banned",
+    names={"de": ("Österreich", "in Österreich"), "en": ("Austria", "in Austria")},
+    slugs={"de": "tempolimit-app-oesterreich", "en": "speed-limit-app-austria"},
+    limits=[("urban", "50"), ("rural", "100"), ("expressway", "100"), ("motorway", "130")],
+    local={
+        "de": ["Auf einigen Autobahnabschnitten gilt zeitweise 100 km/h nach dem Immissionsschutzgesetz Luft (IG-L). Diese Limits werden elektronisch angezeigt und stehen meist nicht fest in der Karte.",
+               "Auf Autobahnen und Schnellstraßen gibt es Abschnittskontrollen, die dein Durchschnittstempo messen.",
+               "Viele Gemeinden haben 30 km/h in Wohngebieten. Drivr zeigt das, sobald es in der Karte eingetragen ist."],
+        "en": ["Some motorway sections have a temporary 100 km/h limit under the air quality law (IG-L). These limits are shown electronically and are usually not in the map.",
+               "Motorways and expressways have section controls that measure your average speed.",
+               "Many towns use 30 km/h in residential areas. Drivr shows it once it is in the map."],
+    },
+    faq={
+        "de": [("Warum zeigt Drivr 130, obwohl 100 angezeigt wird?", "Das IG-L-Limit wird je nach Luftqualität ein- und ausgeschaltet und steht deshalb nicht in den Kartendaten. Die elektronische Anzeige hat immer Vorrang.")],
+        "en": [("Why does Drivr show 130 when the sign says 100?", "The IG-L air quality limit is switched on and off depending on air quality, so it is not in the map data. The electronic sign always takes priority.")],
+    },
+    camera_law={"de": "Geräte, die Radar aufspüren, sind in Österreich verboten, und bei Warn-Apps ist die Rechtslage nicht eindeutig.",
+                "en": "Radar detectors are illegal in Austria, and the rules for warning apps are not clear-cut."},
+)
+
+COUNTRIES["ch"] = dict(
+    regions=["ch"], langs=["de", "fr", "it", "en"], hreflang={"de": "de-CH", "fr": "fr-CH", "it": "it-CH"}, unit="km/h", camera="banned",
+    names={"de": ("die Schweiz", "in der Schweiz"), "fr": ("la Suisse", "en Suisse"), "it": ("la Svizzera", "in Svizzera"), "en": ("Switzerland", "in Switzerland")},
+    slugs={"de": "tempolimit-app-schweiz", "fr": "appli-limitation-vitesse-suisse", "it": "app-limiti-velocita-svizzera", "en": "speed-limit-app-switzerland"},
+    limits=[("urban", "50"), ("rural", "80"), ("expressway", "100"), ("motorway", "120")],
+    local={
+        "de": ["Die Schweiz bestraft große Überschreitungen sehr hart. Wer zum Beispiel innerorts 50 km/h zu schnell fährt, gilt als Raser, mit Freiheitsstrafe und langem Ausweisentzug.",
+               "Autostraßen (grünes Schild) erlauben 100 km/h, Autobahnen 120 km/h.",
+               "Viele Städte haben Tempo 30 in Wohnquartieren. Drivr zeigt es, sobald es in der Karte steht."],
+        "fr": ["La Suisse punit très sévèrement les grands excès. Rouler par exemple 50 km/h trop vite en localité fait de vous un chauffard au sens de la loi, avec peine privative de liberté et long retrait de permis.",
+               "Les semi-autoroutes (panneau vert) sont limitées à 100 km/h, les autoroutes à 120 km/h.",
+               "Beaucoup de villes ont des zones 30 dans les quartiers. Drivr l'affiche dès que c'est indiqué sur la carte."],
+        "it": ["La Svizzera punisce molto duramente i grandi eccessi. Superare per esempio di 50 km/h il limite in località fa di te un pirata della strada, con pena detentiva e lungo ritiro della licenza.",
+               "Le semiautostrade (cartello verde) hanno il limite di 100 km/h, le autostrade di 120 km/h.",
+               "Molte città hanno zone 30 nei quartieri. Drivr le mostra appena sono sulla mappa."],
+        "en": ["Switzerland punishes large excesses very hard. Driving 50 km/h too fast in town, for example, makes you a reckless speeder under the law, with a prison sentence and a long licence ban.",
+               "Expressways (green sign) allow 100 km/h, motorways 120 km/h.",
+               "Many towns have 30 km/h zones in residential areas. Drivr shows them once they are in the map."],
+    },
+    faq={
+        "de": [("Darf ich Drivr in der Schweiz nutzen?", "Ja. Tacho, Tempolimit und alle anderen Funktionen sind erlaubt. Verboten sind nur Warnungen vor Kontrollen, und die zeigt Drivr in der Schweiz nicht.")],
+        "fr": [("Puis-je utiliser Drivr en Suisse ?", "Oui. Compteur, limitation et toutes les autres fonctions sont autorisés. Seuls les avertissements de contrôles sont interdits, et Drivr ne les affiche pas en Suisse.")],
+        "it": [("Posso usare Drivr in Svizzera?", "Sì. Tachimetro, limite e tutte le altre funzioni sono consentiti. Sono vietati solo gli avvisi dei controlli, e Drivr in Svizzera non li mostra.")],
+        "en": [("May I use Drivr in Switzerland?", "Yes. Speedometer, speed limits and every other feature are allowed. Only warnings of speed checks are banned, and Drivr does not show them in Switzerland.")],
+    },
+    camera_law={"de": "Das Strassenverkehrsgesetz (Art. 98a SVG) verbietet Geräte und Apps, die vor Verkehrskontrollen warnen, sogar das Mitführen.",
+                "fr": "La loi sur la circulation routière (art. 98a LCR) interdit les appareils et applis qui avertissent des contrôles, même leur simple transport.",
+                "it": "La legge sulla circolazione stradale (art. 98a LCStr) vieta apparecchi e app che avvisano dei controlli, persino il semplice trasporto.",
+                "en": "Swiss road traffic law (art. 98a SVG) bans devices and apps that warn of traffic checks, even carrying them."},
+)
+
+COUNTRIES["fr"] = dict(
+    regions=["fr"], langs=["fr", "en"], hreflang={"fr": "fr-FR"}, unit="km/h", camera="danger",
+    names={"fr": ("la France", "en France"), "en": ("France", "in France")},
+    slugs={"fr": "appli-limitation-vitesse-france", "en": "speed-limit-app-france"},
+    limits=[("urban", {"fr": "50 (Paris 30 sur la plupart des rues)", "en": "50 (Paris 30 on most streets)"}),
+            ("rural", {"fr": "80, ou 90 selon le département", "en": "80, or 90 depending on the département"}),
+            ("expressway", "110"), ("motorway", "130")],
+    local={
+        "fr": ["Depuis 2018, la limite est de 80 km/h sur les routes à double sens sans séparateur central. Depuis 2020, de nombreux départements sont revenus à 90 km/h sur une partie de leur réseau.",
+               "Par temps de pluie, les limites baissent : 110 au lieu de 130 sur autoroute, 100 au lieu de 110 sur voie rapide, 80 au lieu de 90. Drivr affiche la limite normale.",
+               "Les jeunes conducteurs ont des limites plus basses pendant leur période probatoire.",
+               "Depuis 2021, 30 km/h s'applique sur la plupart des rues de Paris, et le périphérique est passé à 50 km/h en 2024."],
+        "en": ["Since 2018 the limit on two-way roads without a central divider is 80 km/h. Since 2020 many départements have gone back to 90 km/h on part of their roads.",
+               "In the rain the limits drop: 110 instead of 130 on motorways, 100 instead of 110 on dual carriageways, 80 instead of 90. Drivr shows the normal limit.",
+               "Newly licensed drivers have lower limits during their probation period.",
+               "Since 2021, 30 km/h applies on most streets in Paris, and the ring road (périphérique) went down to 50 km/h in 2024."],
+    },
+    faq={
+        "fr": [("Pourquoi Drivr affiche 80 alors que le panneau indique 90 ?", "Le département est peut-être revenu à 90 récemment et la carte n'est pas encore à jour partout. Les données sont reconstruites chaque mois. Le panneau reste prioritaire.")],
+        "en": [("Why does Drivr show 80 where the sign says 90?", "The département may have gone back to 90 recently and the map is not up to date everywhere yet. The data is rebuilt every month. The sign always takes priority.")],
+    },
+)
+
+COUNTRIES["es"] = dict(
+    regions=["es"], langs=["es", "en"], hreflang={"es": "es-ES"}, unit="km/h", camera="legal",
+    names={"es": ("España", "en España"), "en": ("Spain", "in Spain")},
+    slugs={"es": "app-limite-velocidad-espana", "en": "speed-limit-app-spain"},
+    limits=[("urban", {"es": "50, 30 o 20 según la calle", "en": "50, 30 or 20 depending on the street"}),
+            ("rural", "90"), ("expressway", "100"), ("motorway", "120")],
+    local={
+        "es": ["Desde mayo de 2021, en ciudad el límite es 30 km/h en calles con un carril por sentido, 20 km/h en calles de plataforma única y 50 km/h en vías con dos o más carriles por sentido.",
+               "En carreteras convencionales el límite general es 90 km/h; en autopistas y autovías, 120 km/h.",
+               "Muchos tramos tienen control de velocidad media, sobre todo en vías interurbanas."],
+        "en": ["Since May 2021, urban limits are 30 km/h on streets with one lane per direction, 20 km/h on single-surface streets and 50 km/h on roads with two or more lanes per direction.",
+               "Conventional roads have a general limit of 90 km/h; motorways (autopistas and autovías) 120 km/h.",
+               "Many stretches have average speed checks, mostly on interurban roads."],
+    },
+    faq={
+        "es": [("¿Por qué Drivr marca 30 en una calle sin señal?", "Desde 2021 el límite genérico en calles de un carril por sentido es 30 km/h, aunque no haya señal. Si la calle tiene ese límite en el mapa, Drivr lo muestra.")],
+        "en": [("Why does Drivr show 30 on a street without a sign?", "Since 2021 the default on streets with one lane per direction is 30 km/h, even without a sign. If the map has that limit for the street, Drivr shows it.")],
+    },
+)
+
+COUNTRIES["it"] = dict(
+    regions=["it"], langs=["it", "en"], hreflang={"it": "it-IT"}, unit="km/h", camera=None,
+    names={"it": ("l'Italia", "in Italia"), "en": ("Italy", "in Italy")},
+    slugs={"it": "app-limiti-velocita-italia", "en": "speed-limit-app-italy"},
+    limits=[("urban", "50"), ("rural", "90"), ("expressway", "110"), ("motorway", "130")],
+    local={
+        "it": ["Con la pioggia il limite scende a 110 km/h in autostrada e a 90 km/h sulle extraurbane principali. Drivr mostra il limite normale.",
+               "I neopatentati hanno limiti più bassi per i primi tre anni: 100 km/h in autostrada e 90 km/h sulle extraurbane principali.",
+               "Diverse città hanno introdotto i 30 km/h su gran parte delle strade, come Bologna dal 2024."],
+        "en": ["In the rain the limit drops to 110 km/h on motorways and to 90 km/h on main extra-urban roads. Drivr shows the normal limit.",
+               "Newly licensed drivers have lower limits for the first three years: 100 km/h on motorways and 90 km/h on main extra-urban roads.",
+               "Several cities have introduced 30 km/h on most streets, such as Bologna since 2024."],
+    },
+    faq={
+        "it": [("Drivr mostra il limite ridotto con la pioggia?", "No. Drivr mostra il limite indicato dai cartelli. Con la pioggia vale 110 in autostrada e 90 sulle extraurbane principali: tienilo a mente tu.")],
+        "en": [("Does Drivr show the lower limit in the rain?", "No. Drivr shows the signposted limit. In the rain 110 applies on motorways and 90 on main extra-urban roads, so keep that in mind yourself.")],
+    },
+)
+
+COUNTRIES["uk"] = dict(
+    regions=["uk"], langs=["en"], hreflang={"en": "en-GB"}, unit="mph", camera="legal",
+    names={"en": ("the UK", "in the UK")},
+    slugs={"en": "speed-limit-app-uk"},
+    limits=[("urban", {"en": "30 mph (Wales 20 mph)"}), ("rural", {"en": "60 mph"}), ("expressway", {"en": "70 mph"}), ("motorway", {"en": "70 mph"})],
+    local={
+        "en": ["Since September 2023 the default limit on restricted roads in Wales is 20 mph instead of 30.",
+               "Smart motorways use variable limits on overhead signs. Those are not in the map data, so the signs always take priority.",
+               "The download covers Great Britain, Northern Ireland and the Republic of Ireland in one go, handy for ferries and cross-border trips.",
+               "Set Drivr to mph in Settings. Limits mapped in mph are shown exactly, not rounded from km/h."],
+    },
+    faq={"en": [("Does Drivr work in mph?", "Yes. Choose mph in Settings and both your speed and the limit are shown in mph.")]},
+)
+
+COUNTRIES["ie"] = dict(
+    regions=["uk"], langs=["en"], hreflang={"en": "en-IE"}, unit="km/h", camera="legal",
+    names={"en": ("Ireland", "in Ireland")},
+    slugs={"en": "speed-limit-app-ireland"},
+    limits=[("urban", "50"), ("rural", {"en": "60 on local roads, 80 on regional and national secondary roads"}), ("expressway", "100"), ("motorway", "120")],
+    local={
+        "en": ["Since 7 February 2025 the default limit on rural local roads is 60 km/h instead of 80, and national secondary roads went from 100 to 80 km/h.",
+               "Northern Ireland signs limits in mph. Drivr shows every limit in the unit you chose in Settings.",
+               "Ireland is part of the combined Great Britain and Ireland download, so one download covers both sides of the border."],
+    },
+    faq={"en": [("Why does the limit look odd near the border?", "Northern Ireland uses mph and the Republic uses km/h. Drivr converts every limit to the unit you picked, so 60 mph becomes about 97 km/h.")]},
+)
+
+COUNTRIES["us"] = dict(
+    regions="us", langs=["en", "es"],
+    cam_text={"en": "Warnings for fixed speed cameras are allowed in every state, and Drivr gives them{soon}. Average speed checks are rare in the US.",
+              "es": "Los avisos de cámaras de velocidad fijas están permitidos en todos los estados, y Drivr los da{soon}. Los tramos de velocidad media son raros en Estados Unidos."}, hreflang={"en": "en-US", "es": "es-US"}, unit="mph", camera="legal",
+    names={"en": ("the United States", "in the United States"), "es": ("Estados Unidos", "en Estados Unidos")},
+    slugs={"en": "speed-limit-app-usa", "es": "app-limite-velocidad-estados-unidos"},
+    limits=[("urban", {"en": "25 to 35 mph", "es": "25 a 35 mph"}), ("rural", {"en": "45 to 65 mph", "es": "45 a 65 mph"}),
+            ("expressway", {"en": "55 to 70 mph", "es": "55 a 70 mph"}), ("motorway", {"en": "65 to 80 mph, up to 85 in Texas", "es": "65 a 80 mph, hasta 85 en Texas"})],
+    local={
+        "en": ["Each state sets its own limits. Interstates in the West often allow 75 or 80 mph, a toll road near Austin, Texas allows 85 mph, and Hawaii stays at 60 mph.",
+               "School zone limits only apply at set times or when lights flash. Drivr shows the normal posted limit.",
+               "You can download one state at a time, so a road trip through a few states takes only a few megabytes."],
+        "es": ["Cada estado fija sus propios límites. En las interestatales del oeste se suele permitir 75 u 80 mph, una autopista de peaje cerca de Austin, Texas, permite 85 mph y Hawái se queda en 60 mph.",
+               "Los límites en zonas escolares solo valen en horarios fijos o con luces intermitentes. Drivr muestra el límite habitual señalizado.",
+               "Puedes descargar estado por estado, así que un viaje por varios estados ocupa solo unos pocos megabytes."],
+    },
+    faq={
+        "en": [("Do I have to download the whole country?", "No. Download only the states you drive through. The table on this page shows the size per state.")],
+        "es": [("¿Tengo que descargar todo el país?", "No. Descarga solo los estados por los que pasas. La tabla de esta página muestra el tamaño de cada estado.")],
+    },
+)
+
+# Shared sentences for speed limit pages. Placeholders: {country} {in_country} {tiles} {size}
+# {km} {area} {date}. Kept short so every page is mostly its own data and local text.
+LIMIT_TEXT = {
+    "en": dict(
+        title="Offline speed limit app for {country} | Drivr",
+        desc="See the speed limit {in_country} on your iPhone, also without mobile data. {tiles} map tiles from OpenStreetMap, about {size} to download. Local rules and FAQ.",
+        h1="Speed limits {in_country}, also offline",
+        lead="Drivr shows the limit of the road you are on next to your speed and warns when you go over. For {country}, the limits come from OpenStreetMap, packed into {tiles} map tiles that you can download once.",
+        how_h="How it works offline",
+        how="Drivr looks up your road in the tile for the spot where you are. Online, it fetches tiles around you as you drive. For areas without coverage, or abroad without roaming, download {country} once in Settings: about {size}, after which limits keep working in airplane mode. The data is rebuilt every month, so new limits reach you without an app update. Where no limit is mapped, Drivr shows nothing rather than a guess.",
+        data_h="The data for {country}",
+        limits_h="General limits {in_country}",
+        limits_intro="These limits apply to cars when no sign says otherwise. Drivr shows the signed limit wherever it is mapped.",
+        local_h="Good to know",
+        cam_h="Speed cameras",
+        cam_legal="Warnings for fixed speed cameras and average speed checks are allowed {in_country}, and Drivr gives them{soon}. See the <a href=\"{link}\">speed camera guide</a>.",
+        cam_banned="{law} Drivr therefore shows no speed camera warnings {in_country}. Speedometer and speed limits work as usual.",
+        cam_danger="{law} Drivr follows that rule{soon}. See the <a href=\"{link}\">danger zone guide</a>.",
+        soon=" from version 1.2",
+        faq_offline=("Does Drivr work {in_country} without internet?", "Yes. Download {country} once in Settings (Drivr Pro). It is about {size}. After that the limit appears without mobile data."),
+        faq_fresh=("How up to date are the limits?", "The data is rebuilt every month from OpenStreetMap. The current set is from {date}. Road signs always take priority."),
+        faq_free=("Are speed limits free?", "Speed, G-meter, lean angle and HUD mode are free. The speed limit and offline downloads are part of Drivr Pro, which you can try free for a week."),
+        pro_tag="Speed limits are a Drivr Pro feature.",
+        tile_note="One tile is {km} wide here.",
+    ),
+    "nl": dict(
+        title="Offline snelheidslimiet-app voor {country} | Drivr",
+        desc="Zie de snelheidslimiet {in_country} op je iPhone, ook zonder mobiel internet. {tiles} kaarttegels uit OpenStreetMap, ongeveer {size} downloaden. Lokale regels en vragen.",
+        h1="Snelheidslimieten {in_country}, ook offline",
+        lead="Drivr toont de limiet van de weg waarop je rijdt naast je snelheid en waarschuwt als je te hard gaat. Voor {country} komen de limieten uit OpenStreetMap, verdeeld over {tiles} kaarttegels die je één keer downloadt.",
+        how_h="Zo werkt het offline",
+        how="Drivr zoekt je weg op in de tegel van de plek waar je bent. Met internet haalt hij onderweg de tegels om je heen op. Voor plekken zonder bereik, of in het buitenland zonder roaming, download je {country} één keer in Instellingen: ongeveer {size}, en daarna werken de limieten ook in vliegtuigmodus. De gegevens worden elke maand opnieuw gemaakt, dus nieuwe limieten komen binnen zonder app-update. Staat er voor een weg geen limiet in de kaart, dan toont Drivr niks in plaats van te gokken.",
+        data_h="De gegevens voor {country}",
+        limits_h="Algemene limieten {in_country}",
+        limits_intro="Deze limieten gelden voor auto's als er geen bord iets anders zegt. Waar het bord in de kaart staat, toont Drivr die limiet.",
+        local_h="Goed om te weten",
+        cam_h="Flitsers",
+        cam_legal="Waarschuwingen voor vaste flitsers en trajectcontroles zijn {in_country} toegestaan, en Drivr geeft ze{soon}. Lees meer in de <a href=\"{link}\">uitleg over flitsers</a>.",
+        cam_banned="{law} Drivr toont {in_country} daarom geen flitserwaarschuwingen. Snelheid en limieten werken gewoon.",
+        cam_danger="{law} Drivr houdt zich daaraan{soon}. Lees meer in de <a href=\"{link}\">uitleg over gevarenzones</a>.",
+        soon=" vanaf versie 1.2",
+        faq_offline=("Werkt Drivr {in_country} zonder internet?", "Ja. Download {country} één keer in Instellingen (Drivr Pro). Dat is ongeveer {size}. Daarna verschijnt de limiet zonder mobiel internet."),
+        faq_fresh=("Hoe actueel zijn de limieten?", "De gegevens worden elke maand opnieuw gemaakt uit OpenStreetMap. De huidige set is van {date}. De borden gaan altijd voor."),
+        faq_free=("Zijn de limieten gratis?", "Snelheid, G-meter, hellingshoek en de HUD-stand zijn gratis. De limiet en offline downloads horen bij Drivr Pro, dat je een week gratis kunt proberen."),
+        pro_tag="Snelheidslimieten horen bij Drivr Pro.",
+        tile_note="Eén tegel is hier {km} breed.",
+    ),
+    "de": dict(
+        title="Offline-Tempolimit-App für {country} | Drivr",
+        desc="Sieh das Tempolimit {in_country} auf deinem iPhone, auch ohne mobile Daten. {tiles} Kartenkacheln aus OpenStreetMap, etwa {size} Download. Regeln vor Ort und FAQ.",
+        h1="Tempolimits {in_country}, auch offline",
+        lead="Drivr zeigt das Limit der Straße, auf der du fährst, neben deinem Tempo und warnt, wenn du zu schnell bist. Für {country} kommen die Limits aus OpenStreetMap, verteilt auf {tiles} Kartenkacheln, die du einmal herunterlädst.",
+        how_h="So funktioniert es offline",
+        how="Drivr sucht deine Straße in der Kachel für den Ort, an dem du bist. Mit Internet lädt er unterwegs die Kacheln um dich herum. Für Funklöcher oder das Ausland ohne Roaming lädst du {country} einmal in den Einstellungen herunter: etwa {size}, danach funktionieren die Limits auch im Flugmodus. Die Daten werden jeden Monat neu erstellt, neue Limits kommen also ohne App-Update an. Ist für eine Straße kein Limit eingetragen, zeigt Drivr nichts, statt zu raten.",
+        data_h="Die Daten für {country}",
+        limits_h="Allgemeine Tempolimits {in_country}",
+        limits_intro="Diese Limits gelten für Pkw, wenn kein Schild etwas anderes sagt. Wo das Schild in der Karte steht, zeigt Drivr dieses Limit.",
+        local_h="Gut zu wissen",
+        cam_h="Blitzer",
+        cam_legal="Warnungen vor festen Blitzern und Abschnittskontrollen sind {in_country} erlaubt, und Drivr gibt sie{soon}.",
+        cam_banned="{law} Drivr zeigt {in_country} deshalb keine Blitzerwarnungen. Tacho und Tempolimits funktionieren ganz normal.",
+        cam_danger="{law}",
+        soon=" ab Version 1.2",
+        faq_offline=("Funktioniert Drivr {in_country} ohne Internet?", "Ja. Lade {country} einmal in den Einstellungen herunter (Drivr Pro). Das sind etwa {size}. Danach erscheint das Limit ohne mobile Daten."),
+        faq_fresh=("Wie aktuell sind die Tempolimits?", "Die Daten werden jeden Monat neu aus OpenStreetMap erstellt. Der aktuelle Stand ist vom {date}. Verkehrszeichen haben immer Vorrang."),
+        faq_free=("Sind die Tempolimits kostenlos?", "Tacho, G-Messer, Schräglage und HUD-Modus sind kostenlos. Tempolimit und Offline-Download gehören zu Drivr Pro, das du eine Woche gratis testen kannst."),
+        pro_tag="Tempolimits gehören zu Drivr Pro.",
+        tile_note="Eine Kachel ist hier {km} breit.",
+    ),
+    "fr": dict(
+        title="Appli de limitation de vitesse hors ligne pour {country} | Drivr",
+        desc="Voyez la limitation de vitesse {in_country} sur votre iPhone, même sans données mobiles. {tiles} tuiles OpenStreetMap, environ {size} à télécharger. Règles locales et FAQ.",
+        h1="Les limitations {in_country}, même hors ligne",
+        lead="Drivr affiche la limite de la route sur laquelle vous roulez à côté de votre vitesse et vous avertit en cas de dépassement. Pour {country}, les limites viennent d'OpenStreetMap, réparties en {tiles} tuiles de carte à télécharger une fois.",
+        how_h="Comment ça marche hors ligne",
+        how="Drivr cherche votre route dans la tuile de l'endroit où vous êtes. Avec Internet, il charge les tuiles autour de vous en roulant. Pour les zones sans réseau, ou à l'étranger sans itinérance, téléchargez {country} une fois dans Réglages : environ {size}, et les limites fonctionnent ensuite en mode avion. Les données sont refaites chaque mois, les nouvelles limites arrivent donc sans mise à jour de l'appli. Quand aucune limite n'est cartographiée, Drivr n'affiche rien plutôt que de deviner.",
+        data_h="Les données pour {country}",
+        limits_h="Limitations générales {in_country}",
+        limits_intro="Ces limites s'appliquent aux voitures quand aucun panneau n'indique autre chose. Là où le panneau est cartographié, Drivr affiche sa limite.",
+        local_h="Bon à savoir",
+        cam_h="Radars",
+        cam_legal="Les avertissements de radars fixes et de contrôles-trajets sont autorisés {in_country}, et Drivr les donne{soon}. Voir le <a href=\"{link}\">guide des radars</a>.",
+        cam_banned="{law} Drivr n'affiche donc aucun avertissement de radar {in_country}. Le compteur et les limitations fonctionnent normalement.",
+        cam_danger="{law} Drivr respecte cette règle{soon}. Voir le <a href=\"{link}\">guide des zones de danger</a>.",
+        soon=" à partir de la version 1.2",
+        faq_offline=("Drivr fonctionne-t-il {in_country} sans Internet ?", "Oui. Téléchargez {country} une fois dans Réglages (Drivr Pro). Cela fait environ {size}. Ensuite, la limite s'affiche sans données mobiles."),
+        faq_fresh=("Les limites sont-elles à jour ?", "Les données sont refaites chaque mois à partir d'OpenStreetMap. La version actuelle date du {date}. Les panneaux restent prioritaires."),
+        faq_free=("Les limitations sont-elles gratuites ?", "Vitesse, accéléromètre G, angle d'inclinaison et mode HUD sont gratuits. La limitation et le téléchargement hors ligne font partie de Drivr Pro, à essayer gratuitement une semaine."),
+        pro_tag="Les limitations font partie de Drivr Pro.",
+        tile_note="Ici, une tuile mesure {km} de côté.",
+    ),
+    "es": dict(
+        title="App de límites de velocidad sin conexión para {country} | Drivr",
+        desc="Ve el límite de velocidad {in_country} en tu iPhone, también sin datos móviles. {tiles} teselas de OpenStreetMap, unos {size} de descarga. Normas locales y preguntas.",
+        h1="Límites de velocidad {in_country}, también sin conexión",
+        lead="Drivr muestra el límite de la vía por la que circulas junto a tu velocidad y avisa si lo superas. Para {country}, los límites vienen de OpenStreetMap, repartidos en {tiles} teselas de mapa que descargas una vez.",
+        how_h="Cómo funciona sin conexión",
+        how="Drivr busca tu vía en la tesela del lugar donde estás. Con internet, descarga las teselas de alrededor mientras conduces. Para zonas sin cobertura, o en el extranjero sin itinerancia, descarga {country} una vez en Ajustes: unos {size}, y después los límites funcionan en modo avión. Los datos se regeneran cada mes, así que los nuevos límites llegan sin actualizar la app. Si una vía no tiene límite en el mapa, Drivr no muestra nada en lugar de adivinar.",
+        data_h="Los datos de {country}",
+        limits_h="Límites generales {in_country}",
+        limits_intro="Estos límites valen para turismos cuando ninguna señal indica otra cosa. Donde la señal está en el mapa, Drivr muestra ese límite.",
+        local_h="Conviene saber",
+        cam_h="Radares",
+        cam_legal="Los avisos de radares fijos y tramos de velocidad media están permitidos {in_country}, y Drivr los da{soon}. Más en la <a href=\"{link}\">guía de radares</a>.",
+        cam_banned="{law} Por eso Drivr no muestra avisos de radares {in_country}.",
+        cam_danger="{law}",
+        soon=" desde la versión 1.2",
+        faq_offline=("¿Drivr funciona {in_country} sin internet?", "Sí. Descarga {country} una vez en Ajustes (Drivr Pro). Son unos {size}. Después el límite aparece sin datos móviles."),
+        faq_fresh=("¿Están actualizados los límites?", "Los datos se regeneran cada mes a partir de OpenStreetMap. La versión actual es del {date}. Las señales siempre tienen prioridad."),
+        faq_free=("¿Los límites son gratis?", "La velocidad, el medidor G, el ángulo de inclinación y el modo HUD son gratis. El límite y la descarga sin conexión forman parte de Drivr Pro, que puedes probar gratis una semana."),
+        pro_tag="Los límites de velocidad forman parte de Drivr Pro.",
+        tile_note="Aquí una tesela mide {km} de lado.",
+    ),
+    "it": dict(
+        title="App limiti di velocità offline per {country} | Drivr",
+        desc="Vedi il limite di velocità {in_country} sul tuo iPhone, anche senza dati mobili. {tiles} riquadri di mappa da OpenStreetMap, circa {size} da scaricare. Regole locali e domande.",
+        h1="Limiti di velocità {in_country}, anche offline",
+        lead="Drivr mostra il limite della strada che stai percorrendo accanto alla velocità e ti avvisa se lo superi. Per {country} i limiti arrivano da OpenStreetMap, divisi in {tiles} riquadri di mappa da scaricare una volta.",
+        how_h="Come funziona offline",
+        how="Drivr cerca la tua strada nel riquadro del punto in cui ti trovi. Con internet scarica i riquadri intorno a te durante il viaggio. Per le zone senza copertura, o all'estero senza roaming, scarica {country} una volta nelle Impostazioni: circa {size}, e poi i limiti funzionano anche in modalità aereo. I dati vengono rigenerati ogni mese, quindi i nuovi limiti arrivano senza aggiornare l'app. Se una strada non ha un limite sulla mappa, Drivr non mostra nulla invece di tirare a indovinare.",
+        data_h="I dati per {country}",
+        limits_h="Limiti generali {in_country}",
+        limits_intro="Questi limiti valgono per le auto quando nessun cartello dice altro. Dove il cartello è sulla mappa, Drivr mostra quel limite.",
+        local_h="Da sapere",
+        cam_h="Autovelox",
+        cam_legal="Gli avvisi per autovelox fissi e tutor sono consentiti {in_country}, e Drivr li dà{soon}.",
+        cam_banned="{law} Per questo Drivr non mostra avvisi di autovelox {in_country}. Tachimetro e limiti funzionano normalmente.",
+        cam_danger="{law}",
+        soon=" dalla versione 1.2",
+        faq_offline=("Drivr funziona {in_country} senza internet?", "Sì. Scarica {country} una volta nelle Impostazioni (Drivr Pro). Sono circa {size}. Poi il limite compare senza dati mobili."),
+        faq_fresh=("I limiti sono aggiornati?", "I dati vengono rigenerati ogni mese da OpenStreetMap. La versione attuale è del {date}. La segnaletica ha sempre la precedenza."),
+        faq_free=("I limiti sono gratuiti?", "Velocità, G-meter, angolo di piega e modalità HUD sono gratuiti. Il limite e il download offline fanno parte di Drivr Pro, che puoi provare gratis per una settimana."),
+        pro_tag="I limiti di velocità fanno parte di Drivr Pro.",
+        tile_note="Qui un riquadro misura {km} di lato.",
+    ),
+}
+
