@@ -9,12 +9,14 @@ APP_ID = "6836345181"
 # links still work, Apple just will not attribute them to a campaign.
 PROVIDER_TOKEN = ""
 
-# Speed camera and average speed check warnings ship in Drivr 1.2.
-# While False, pages about them carry a "coming in 1.2" notice. Set to True once 1.2 is live.
+# Set to True once Drivr 1.2 is live in the App Store. It switches two things at once:
+# - speed camera and average speed check pages lose their "coming in 1.2" notice;
+# - Spanish and Italian count as app languages (1.2 is translated into es and it), so the
+#   "the app is available in English, Dutch, German and French" note on es/it pages disappears.
 CAMERAS_LIVE = False
 
 # Languages the app itself is translated into. Pages in other languages say so.
-APP_LANGS = {"en", "nl", "de", "fr"}
+APP_LANGS = {"en", "nl", "de", "fr"} | ({"es", "it"} if CAMERAS_LIVE else set())
 
 # Site languages, in menu order.
 LANGS = ["en", "nl", "de", "fr", "es", "it"]

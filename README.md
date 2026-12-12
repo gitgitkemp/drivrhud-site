@@ -13,7 +13,8 @@ Build locally (Python 3, no packages):
 ## Where things live
 
 - `generator/config.py`: App Store id, campaign provider token (`PROVIDER_TOKEN`), `CAMERAS_LIVE`
-  (set to `True` once Drivr 1.2 with speed camera warnings is in the App Store).
+  (set to `True` once Drivr 1.2 is in the App Store: removes the "coming in 1.2" notices and the
+  app-language note on Spanish and Italian pages).
 - `generator/features.py`: feature pages (lean angle, OBD2, HUD, 0-100 timer), per language.
 - `generator/countries.py`: speed limit pages per country, local rules and FAQ per language.
 - `generator/cameras.py`: speed camera and average speed check pages, only where legal
