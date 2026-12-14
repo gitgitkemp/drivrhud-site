@@ -7,7 +7,7 @@ APP_ID = "6836345181"
 # TODO: fill in. Find it in App Store Connect > Apps > Drivr > Analytics > Acquisition >
 # "Generate Campaign Link": the generated link contains pt=XXXXXXXX. Leave empty until then;
 # links still work, Apple just will not attribute them to a campaign.
-PROVIDER_TOKEN = ""
+PROVIDER_TOKEN = "129824890"
 
 # Set to True once Drivr 1.2 is live in the App Store. It switches two things at once:
 # - speed camera and average speed check pages lose their "coming in 1.2" notice;
